@@ -5,7 +5,7 @@ from dataclasses import dataclass
 class AveragesStatSet:
     playerId: int
     seasonId: str
-    teamId: str
+    teamId: int
     teamAbv: str
     gp: int
     pts: float
@@ -37,6 +37,7 @@ class AveragesStatSet:
 
     def to_json(self):
         return {
+            "playerId": self.playerId,
             "seasonId": self.seasonId,
             "teamId": self.teamId,
             "teamAbv": self.teamAbv,

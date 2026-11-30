@@ -10,7 +10,7 @@ class Metadata:
     weight: str
     birthDate: str
     country: str
-    teamId: str
+    teamId: int
     teamName: str
 
     @classmethod
