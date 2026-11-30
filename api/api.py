@@ -2,13 +2,15 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 from src.classes.exceptions import NBADataError
-from src.classes.metadata import Metadata
 from src.classes.player import Player
-from src.classes.stat_sets import AveragesStatSet
-from src.player import get_image_url, get_metadata, get_players
-from src.stats import get_player_stats
+from src.classes.player_repository import PlayerRepository
+from src.player import get_image_url, get_players
+from src.utils import connect_db
 
 app = FastAPI()
+
+
+player_repo = PlayerRepository(connect_db())
 
 
 @app.get("/")
@@ -33,16 +35,14 @@ def players():
 
 @app.get("/stats/{player_id}")
 def stats(player_id):
-    raw_metadata = get_metadata(player_id)
-    metadata = Metadata.from_api_res(raw_metadata)
-    raw_stats = get_player_stats(player_id)
+    metadata = player_repo.fetch_metadata(int(player_id)).to_json()
     stats = {
-        k: [AveragesStatSet.from_api_res(s).to_json() for s in v]
-        for k, v in raw_stats.items()
+        k: [s.to_json() for s in v]
+        for k, v in player_repo.fetch_stats(int(player_id)).items()
     }
     image_url = get_image_url(player_id)
     return {
-        "metadata": metadata.to_json(),
+        "metadata": metadata,
         "stats": stats,
         "imageUrl": image_url,
     }
