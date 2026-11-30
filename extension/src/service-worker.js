@@ -38,7 +38,10 @@ async function parse(texts) {
 }
 
 async function lookup(playerId) {
+  const cache = chrome.storage.local.get("stats");
+  if (cache?.playerId) return cache.playerId;
   const data = await getPlayerData(playerId);
+  chrome.storage.local.set({ stats: { ...cache, playerId: data } });
   return data;
 }
 
