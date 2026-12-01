@@ -235,8 +235,8 @@
   };
 
   const CAREER_PER_GAME_TABLES = [
-    { name: "Regular Season", key: "SeasonTotalsRegularSeason" },
-    { name: "Playoffs", key: "SeasonTotalsPostSeason" },
+    { name: "Regular Season", key: "PerGameSeasonTotalsRegularSeason" },
+    { name: "Playoffs", key: "PerGameSeasonTotalsPostSeason" },
   ];
 
   // renders the popup
@@ -306,7 +306,7 @@
     }
 
     let popupTblContainer;
-    let tblKey = "SeasonTotalsRegularSeason";
+    let tblKey = "PerGameSeasonTotalsRegularSeason";
     setToggleState();
 
     function renderTable() {

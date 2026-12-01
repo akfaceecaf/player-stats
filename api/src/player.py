@@ -11,7 +11,6 @@ IMAGE_DIM = "260x190"
 
 def get_players():
     players = players_api.get_players()
-    print(f"Number of players fetched: {len(players)}")
     return players
 
 

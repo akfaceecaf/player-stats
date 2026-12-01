@@ -3,6 +3,8 @@ import os
 import numpy as np
 import pandas as pd
 
+from .db_schemas import TABLE_COLS
+
 
 class DiskDB:
     def __init__(self, db_dir, schemas: dict):
@@ -12,7 +14,7 @@ class DiskDB:
 
         # load all tables
         for name, args in self.schemas.items():
-            cols = args["cols"]
+            cols = TABLE_COLS[args["cols"]]
             if not os.path.isfile(self.db_dir / f"{name}.csv"):
                 print(f"New table dataframe created at: {self.db_dir / f'{name}.csv'}")
                 pd.DataFrame(columns=[c["name"] for c in cols]).to_csv(

@@ -4,14 +4,12 @@ from nba_api.stats.endpoints.playercareerstats import PlayerCareerStats
 
 from .classes.exceptions import InvalidPlayerIdError, PlayerNotFoundError
 
-PER_MODE = "PerGame"
-
 DATASETS = ["SeasonTotalsRegularSeason", "SeasonTotalsPostSeason"]
 
 
-def get_player_stats(player_id):
+def get_player_stats(player_id, per_mode):
     try:
-        res = PlayerCareerStats(player_id, PER_MODE)
+        res = PlayerCareerStats(player_id, per_mode)
     except KeyError:
         raise PlayerNotFoundError()
     except JSONDecodeError:

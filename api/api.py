@@ -38,7 +38,7 @@ def stats(player_id):
     metadata = player_repo.fetch_metadata(int(player_id)).to_json()
     stats = {
         k: [s.to_json() for s in v]
-        for k, v in player_repo.fetch_stats(int(player_id)).items()
+        for k, v in player_repo.fetch_stats(int(player_id), "PerGame").items()
     }
     image_url = get_image_url(player_id)
     return {
