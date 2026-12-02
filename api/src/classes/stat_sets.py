@@ -20,19 +20,37 @@ class AveragesStatSet:
     @classmethod
     def from_api_res(cls, res):
         return cls(
-            res.get("PLAYER_ID"),
-            res.get("SEASON_ID"),
-            res.get("TEAM_ID"),
-            res.get("TEAM_ABBREVIATION"),
-            res.get("GP"),
-            res.get("PTS"),
-            res.get("REB"),
-            res.get("AST"),
-            res.get("STL"),
-            res.get("BLK"),
-            res.get("FG_PCT"),
-            res.get("FG3_PCT"),
-            res.get("FT_PCT"),
+            res["PLAYER_ID"],
+            res["SEASON_ID"],
+            res["TEAM_ID"],
+            res["TEAM_ABBREVIATION"],
+            res["GP"],
+            res["PTS"],
+            res["REB"],
+            res["AST"],
+            res["STL"],
+            res["BLK"],
+            res["FG_PCT"],
+            res["FG3_PCT"],
+            res["FT_PCT"],
+        )
+
+    @classmethod
+    def from_db_res(cls, res):
+        return cls(
+            res["player_id"],
+            res["season_id"],
+            res["team_id"],
+            res["team_abv"],
+            res["gp"],
+            res["pts"],
+            res["reb"],
+            res["ast"],
+            res["stl"],
+            res["blk"],
+            res["fg_pct"],
+            res["fg3_pct"],
+            res["ft_pct"],
         )
 
     def to_json(self):

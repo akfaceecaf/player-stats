@@ -1,41 +1,41 @@
 TABLE_COLS = {
     "metadata": [
-        {"name": "playerId", "dtype": "int64"},
-        {"name": "fullName", "dtype": "str"},
+        {"name": "player_id", "dtype": "int64"},
+        {"name": "full_name", "dtype": "str"},
         {"name": "position", "dtype": "str"},
         {"name": "height", "dtype": "str"},
         {"name": "weight", "dtype": "str"},
-        {"name": "birthDate", "dtype": "str"},
+        {"name": "birth_date", "dtype": "str"},
         {"name": "country", "dtype": "str"},
-        {"name": "teamId", "dtype": "int64"},
-        {"name": "teamName", "dtype": "str"},
+        {"name": "team_id", "dtype": "int64"},
+        {"name": "team_name", "dtype": "str"},
     ],
     "stats": [
-        {"name": "playerId", "dtype": "int64"},
-        {"name": "seasonId", "dtype": "str"},
-        {"name": "teamId", "dtype": "int64"},
-        {"name": "teamAbv", "dtype": "str"},
+        {"name": "player_id", "dtype": "int64"},
+        {"name": "season_id", "dtype": "str"},
+        {"name": "team_id", "dtype": "int64"},
+        {"name": "team_abv", "dtype": "str"},
         {"name": "gp", "dtype": "int64"},
         {"name": "pts", "dtype": "float"},
         {"name": "reb", "dtype": "float"},
         {"name": "ast", "dtype": "float"},
         {"name": "stl", "dtype": "float"},
         {"name": "blk", "dtype": "float"},
-        {"name": "fgPct", "dtype": "float"},
-        {"name": "fg3Pct", "dtype": "float"},
-        {"name": "ftPct", "dtype": "float"},
+        {"name": "fg_pct", "dtype": "float"},
+        {"name": "fg3_pct", "dtype": "float"},
+        {"name": "ft_pct", "dtype": "float"},
     ],
 }
 
 
 DB_SCHEMAS = {
     "metadata": {"cols": "metadata"},
-    "PerGameSeasonTotalsRegularSeason": {
+    "per_game_season_totals_regular_season": {
         "cols": "stats",
         "per_mode": "PerGame",
         "dataset": "SeasonTotalsRegularSeason",
     },
-    "PerGameSeasonTotalsPostSeason": {
+    "per_game_season_totals_post_season": {
         "cols": "stats",
         "per_mode": "PerGame",
         "dataset": "SeasonTotalsPostSeason",

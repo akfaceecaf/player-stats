@@ -4,9 +4,10 @@ import numpy as np
 import pandas as pd
 
 from .db_schemas import TABLE_COLS
+from .player_db import PlayerDB
 
 
-class DiskDB:
+class DiskDB(PlayerDB):
     def __init__(self, db_dir, schemas: dict):
         self.db_dir = db_dir
         self.data = {}
@@ -32,7 +33,7 @@ class DiskDB:
         self.check_tb_exists(table)
         tb = self.data[table]
         return (
-            tb.loc[tb["playerId"] == player_id]
+            tb.loc[tb["player_id"] == player_id]
             .replace({np.nan: None})
             .to_dict(orient="records")
         )

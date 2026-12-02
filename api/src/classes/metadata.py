@@ -27,6 +27,20 @@ class Metadata:
             res["TEAM_NAME"],
         )
 
+    @classmethod
+    def from_db_res(cls, res):
+        return cls(
+            res["player_id"],
+            res["full_name"],
+            res["position"],
+            res["height"],
+            res["weight"],
+            res["birth_date"],
+            res["country"],
+            res["team_id"],
+            res["team_name"],
+        )
+
     def to_json(self):
         return {
             "playerId": self.playerId,

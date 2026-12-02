@@ -1,4 +1,4 @@
-playerId,seasonId,teamId,teamAbv,gp,pts,reb,ast,stl,blk,fgPct,fg3Pct,ftPct
+player_id,season_id,team_id,team_abv,gp,pts,reb,ast,stl,blk,fg_pct,fg3_pct,ft_pct
 76001,1990-91,1610612757,POR,5,0.8,0.6,0.0,0.0,0.0,0.333,0.0,0.0
 76001,1991-92,1610612757,POR,8,1.5,0.5,0.3,0.0,0.0,0.5,0.0,0.5
 76001,1992-93,1610612738,BOS,4,5.5,3.3,0.3,0.0,0.3,0.458,0.0,0.0
