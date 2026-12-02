@@ -57,11 +57,15 @@ RUNS = [
     },
 ]
 
+run_mode = "active_only"  # active_only, all
+
 
 def main():
     db = connect_db()
     players = get_players()
-    logger.info(f"Players: {len(players)}")
+    if run_mode == "active_only":
+        players = list(filter(lambda p: p["is_active"], players))
+    logger.info(f"Mode: {run_mode} Players: {len(players)}")
 
     for player in players:
         time.sleep(1)
@@ -70,10 +74,6 @@ def main():
         # runs are functions which return list of table, data
         for run in RUNS:
             try:
-                # perform run only if player needs to be updated (e.g new player)
-                if any(len(db.query(player_id, tb)) > 0 for tb in run["tables"]):
-                    continue
-
                 data = run["fn"](player_id)
                 for tb, rows in data:
                     db.write(rows, tb)

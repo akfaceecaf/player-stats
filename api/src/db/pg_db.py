@@ -1,13 +1,5 @@
-from sqlalchemy import (
-    Column,
-    Float,
-    Integer,
-    MetaData,
-    String,
-    Table,
-    create_engine,
-    insert,
-)
+from sqlalchemy import Column, Float, Integer, MetaData, String, Table, create_engine
+from sqlalchemy.dialects.postgresql import insert
 
 from .db_schemas import TABLE_COLS
 from .player_db import PlayerDB
@@ -16,17 +8,11 @@ PY_SQL_DTYPE_MAP = {"int64": Integer, "str": String, "float": Float}
 
 
 class PostgresDB(PlayerDB):
-    def __init__(self, dialect, driver, user, host, db_name, schemas):
-        self.dialect = dialect
-        self.driver = driver
-        self.user = user
-        self.host = host
-        self.db_name = db_name
+    def __init__(self, db_url, schemas):
+        self.db_url = db_url
         self.schemas = schemas
         # connect to server
-        self.engine = create_engine(
-            f"{self.dialect}+{self.driver}://{self.user}@{self.host}/{self.db_name}"
-        )
+        self.engine = create_engine(self.db_url)
         # build tables
         self.metadata_obj = MetaData()
         for tb, args in self.schemas.items():
@@ -54,7 +40,16 @@ class PostgresDB(PlayerDB):
 
     def write(self, data, table):
         tb = self._get_table(table)
-        insert_stmt = insert(tb)
         if len(data) > 0:
             with self.__connect() as conn:
-                conn.execute(insert_stmt, data)
+                stmt = insert(tb)
+                # upsert latest data if primary key exists
+                excluded_set = {
+                    k.name: stmt.excluded[k.name]
+                    for k in tb.columns
+                    if not k.primary_key
+                }
+                update_stmt = stmt.on_conflict_do_update(
+                    constraint=tb.primary_key, set_=excluded_set
+                )
+                conn.execute(update_stmt, data)
