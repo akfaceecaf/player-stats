@@ -32,16 +32,15 @@ def metadata_fn(player_id):
     metadata = Metadata.from_api_res(
         raw_metadata,
     )
-    return [("metadata", [metadata.to_json()])]
+    return [("metadata", [metadata.to_db_json()])]
 
 
 def stats_fn(player_id, per_mode):
     raw_stats = get_player_stats(player_id, per_mode)
-    # table name is {PER_MODE}{DATASET}
     stats = [
         (
             stats_table_lookup[(per_mode, k)],
-            [AveragesStatSet.from_api_res(s).to_json() for s in v],
+            [AveragesStatSet.from_api_res(s).to_db_json() for s in v],
         )
         for k, v in raw_stats.items()
     ]

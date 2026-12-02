@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+import inflection
+
 
 @dataclass
 class AveragesStatSet:
@@ -69,3 +71,6 @@ class AveragesStatSet:
             "fg3Pct": self.fg3Pct,
             "ftPct": self.ftPct,
         }
+
+    def to_db_json(self):
+        return {inflection.underscore(k): v for k, v in self.to_json().items()}

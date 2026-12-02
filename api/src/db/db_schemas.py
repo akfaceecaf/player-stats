@@ -1,6 +1,10 @@
 TABLE_COLS = {
     "metadata": [
-        {"name": "player_id", "dtype": "int64"},
+        {
+            "name": "player_id",
+            "dtype": "int64",
+            "kwargs": {"primary_key": True, "autoincrement": False},
+        },
         {"name": "full_name", "dtype": "str"},
         {"name": "position", "dtype": "str"},
         {"name": "height", "dtype": "str"},
@@ -11,9 +15,21 @@ TABLE_COLS = {
         {"name": "team_name", "dtype": "str"},
     ],
     "stats": [
-        {"name": "player_id", "dtype": "int64"},
-        {"name": "season_id", "dtype": "str"},
-        {"name": "team_id", "dtype": "int64"},
+        {
+            "name": "player_id",
+            "dtype": "int64",
+            "kwargs": {"primary_key": True, "autoincrement": False},
+        },
+        {
+            "name": "season_id",
+            "dtype": "str",
+            "kwargs": {"primary_key": True, "autoincrement": False},
+        },
+        {
+            "name": "team_id",
+            "dtype": "int64",
+            "kwargs": {"primary_key": True, "autoincrement": False},
+        },
         {"name": "team_abv", "dtype": "str"},
         {"name": "gp", "dtype": "int64"},
         {"name": "pts", "dtype": "float"},

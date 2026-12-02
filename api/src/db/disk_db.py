@@ -29,14 +29,13 @@ class DiskDB(PlayerDB):
         if table not in self.data:
             raise KeyError("Invalid table name")
 
+    def _conv_to_json(self, df):
+        return df.replace({np.nan: None}).to_dict(orient="records")
+
     def query(self, player_id, table):
         self.check_tb_exists(table)
         tb = self.data[table]
-        return (
-            tb.loc[tb["player_id"] == player_id]
-            .replace({np.nan: None})
-            .to_dict(orient="records")
-        )
+        return self._conv_to_json(tb.loc[tb["player_id"] == player_id])
 
     # list of json
     def write(self, data, table: str):

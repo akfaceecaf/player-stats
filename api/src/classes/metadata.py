@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+import inflection
+
 
 @dataclass
 class Metadata:
@@ -53,3 +55,6 @@ class Metadata:
             "teamId": self.teamId,
             "teamName": self.teamName,
         }
+
+    def to_db_json(self):
+        return {inflection.underscore(k): v for k, v in self.to_json().items()}
