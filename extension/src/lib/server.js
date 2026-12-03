@@ -1,6 +1,6 @@
 import { FailedToFetchError } from "./errors.js";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://player-stats-i6sd.onrender.com";
 
 // central fetch function to handle api requests
 async function fetchData(endpoint) {
