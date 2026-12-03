@@ -2,10 +2,12 @@
 
 Player Stats is a browser extension to display NBA stats. Simply hover over a player's name on your page to get that player's stats by season.
 
+<img src="./assets/usage.gif" width="750" />
+
 ## Usage
 
 1. Navigate to a page that has NBA player names (e.g. Yahoo Sports, Lakers Nation, etc.)
-2. Upon page load, the extension will automatically scan and highlight NBA player names on the page.
+2. Upon page load, the extension will automatically scan and highlight NBA player names on the page. If you have the extension enabled, you should see that Lebron James is highlighted right here!
 3. Hover over a highlighted player's name to view a popup of their stats by season. You can toggle between Regular Season and Playoff stats.
 
 ## Installation
