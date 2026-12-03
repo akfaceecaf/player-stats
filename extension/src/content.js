@@ -339,7 +339,7 @@
             const cell = el("td", "stats-table-cell");
             const { key, format } = TABLE_FIELD_MAP[col];
             const cellText = document.createTextNode(
-              data[i][key] ? formatData(data[i][key], format) : "N/A",
+              data[i][key] != null ? formatData(data[i][key], format) : "N/A",
             );
             cell.appendChild(cellText);
             row.appendChild(cell);
